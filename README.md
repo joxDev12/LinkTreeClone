@@ -1,80 +1,40 @@
-## LINK ALLA DEMO: https://link-tree-clone-two.vercel.app/
-# LinkTree Clone
+# Linktree Clone
 
-Clone frontend di una pagina stile Linktree, pensato per raccogliere in un'unica schermata link personali, social, portfolio e contatti.
+Replica responsive della **homepage promozionale di Linktree**, realizzata come esercizio frontend. Riproduce il menu mobile, le sezioni prodotto, i caroselli e le testimonianze. I pulsanti di accesso e registrazione sono dimostrativi: non ci sono account, backend o profili link-in-bio da creare. Non è un sito ufficiale Linktree.
 
-> Nota: al momento della creazione di questo README la repository risulta vuota. Questo file documenta quindi lo scopo previsto del progetto e una possibile struttura di riferimento.
+[Guarda la demo su Vercel](https://link-tree-clone-two.vercel.app/)
 
-## Descrizione
+## Stack
 
-**LinkTree Clone** è un progetto pensato per replicare il funzionamento base di una pagina link-in-bio: una landing page semplice, responsive e immediata, dove mostrare profilo, immagine/avatar, descrizione breve e una lista di pulsanti collegati a risorse esterne.
+- HTML statico per la struttura della pagina
+- Sass (SCSS) per tema, layout e stili delle singole sezioni
+- Bootstrap 5 per griglia, utilità responsive e componenti interattivi
+- Node.js e npm per la build; nessun framework JavaScript applicativo
 
-L'obiettivo è creare una pagina personale pulita e riutilizzabile, adatta a centralizzare link importanti come portfolio, GitHub, LinkedIn, social network, contatti e altri progetti.
+## Avvio in locale
 
-## Funzionalità previste
+Con Node.js 24 e npm:
 
-- Pagina profilo personale
-- Avatar o immagine profilo
-- Nome e breve descrizione
-- Lista di link cliccabili
-- Pulsanti social
-- Layout responsive per mobile e desktop
-- Stile semplice, moderno e facilmente personalizzabile
-- Possibile gestione tema chiaro/scuro
-
-## Possibile tech stack
-
-Il progetto può essere sviluppato con tecnologie frontend semplici, ad esempio:
-
-- HTML5
-- CSS3
-- JavaScript
-
-Oppure, in una versione più evoluta:
-
-- React
-- Vite
-- Sass / SCSS
-- Bootstrap o CSS custom
-
-## Struttura consigliata
-
-```text
-LinkTreeClone/
-├── index.html
-├── README.md
-├── assets/
-│   ├── img/
-│   └── icons/
-├── css/
-│   └── style.css
-└── js/
-    └── script.js
+```bash
+npm ci
+npm run build
 ```
 
-## Obiettivo del progetto
+Per servire il sito in locale, con Python 3:
 
-Il progetto nasce come esercizio frontend per realizzare una pagina link-in-bio semplice, ordinata e responsive.
+```bash
+python3 -m http.server 8000 --directory src/dist
+```
 
-È utile per fare pratica con:
+Apri [localhost:8000](http://localhost:8000). Dopo la prima build, usa `npm run watch-css` per ricompilare lo SCSS mentre lo modifichi. Esegui di nuovo `npm run build` se modifichi gli asset.
 
-- struttura HTML semantica;
-- layout responsive;
-- gestione di link e call to action;
-- personalizzazione grafica;
-- organizzazione di una piccola landing page statica.
+## Struttura
 
-## Descrizione per portfolio
+- `src/dist/index.html`: sorgente HTML e pagina iniziale del sito.
+- `src/scss/`: tema Bootstrap e stili della landing page.
+- `src/assets/`: immagini e altri asset locali.
+- `scripts/copy-assets.js`: copia gli asset e il bundle JavaScript di Bootstrap nella cartella pubblicata.
 
-**LinkTree Clone** è una landing page personale ispirata al modello Linktree, progettata per raccogliere in un'unica schermata tutti i link principali di una persona o di un brand. Il progetto punta su semplicità, immediatezza e usabilità mobile-first, con una struttura pensata per mostrare profilo, descrizione e collegamenti rapidi a portfolio, social network e contatti.
+Vercel installa le versioni bloccate in `package-lock.json`, esegue la stessa build locale e pubblica `src/dist/`. CSS, asset copiati e dipendenze installate non vanno aggiunti a Git.
 
-L'obiettivo è creare una pagina vetrina leggera e facilmente personalizzabile, utile come esercizio frontend e come base per una presenza online essenziale ma ordinata.
-
-## Stato del progetto
-
-Repository inizializzata. Codice sorgente non ancora presente.
-
-## Autore
-
-Giorgio Gambelli  
-GitHub: [joxDev12](https://github.com/joxDev12)
+**Autore:** [Giorgio Gambelli (joxDev12)](https://github.com/joxDev12)

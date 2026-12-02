@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/copy-assets.js",
+  "buildCommand": "npm run build",
   "outputDirectory": "src/dist",
-  "installCommand": "npm install"
+  "installCommand": "npm ci"
 }

@@ -1,10 +1,8 @@
 {
   "name": "linktree",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Static recreation of the Linktree marketing homepage.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "watch-css": "sass --watch src/scss/style.scss src/dist/css/style.css",
     "copy-assets": "node scripts/copy-assets.js",
     "build-css": "sass src/scss/style.scss src/dist/css/style.css && npm run copy-assets",

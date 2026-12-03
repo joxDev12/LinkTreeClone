@@ -37,4 +37,8 @@ Apri [localhost:8000](http://localhost:8000). Dopo la prima build, usa `npm run 
 
 Vercel installa le versioni bloccate in `package-lock.json`, esegue la stessa build locale e pubblica `src/dist/`. CSS, asset copiati e dipendenze installate non vanno aggiunti a Git.
 
+## Marchi e risorse visive
+
+Il design di riferimento è la [homepage di Linktree](https://linktr.ee/). La demo riutilizza elementi visivi e marchi di terzi e carica alcune immagini dai CDN di Linktree; Bootstrap, Font Awesome e i font sono dipendenze esterne. La provenienza e le condizioni di riutilizzo di tutte le immagini locali non sono documentate: non presumere che siano liberamente riutilizzabili.
+
 **Autore:** [Giorgio Gambelli (joxDev12)](https://github.com/joxDev12)

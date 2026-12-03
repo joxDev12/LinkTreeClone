@@ -1,0 +1,38 @@
+name: Static site CI
+on:
+  pull_request:
+  push:
+    branches: [main, 'ci/**']
+
+permissions: {}
+
+jobs:
+  verify:
+    name: Build and verify local assets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch and verify the exact GitHub revision
+        shell: bash
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Select Node.js 24 from the runner tool cache
+        shell: bash
+        run: |
+          node_dir="$(find "${RUNNER_TOOL_CACHE:?}/node" -mindepth 1 -maxdepth 1 -type d -name '24.*' | sort -V | tail -n 1)"
+          test -n "$node_dir" && test -x "$node_dir/x64/bin/node"
+          printf '%s\n' "$node_dir/x64/bin" >> "$GITHUB_PATH"
+          "$node_dir/x64/bin/node" --version
+
+      - name: Install locked dependencies and compile assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Check that the generated page can load its local assets
+        run: python3 scripts/check-static.py
